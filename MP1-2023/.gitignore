@@ -108,6 +108,10 @@ cmake-build-*/
 # IntelliJ
 out/
 
+# Vscode
+.vscode/
+*.json
+
 # mpeltonen/sbt-idea plugin
 .idea_modules/
 

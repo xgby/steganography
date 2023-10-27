@@ -10,7 +10,7 @@ import static ch.epfl.cs107.stegano.TextSteganography.*;
 import static ch.epfl.cs107.crypto.Encrypt.*;
 import static ch.epfl.cs107.crypto.Decrypt.*;
 import static ch.epfl.cs107.Main.*;
-
+//comentaire
 /**
  * <b>Task 2: </b>Utility class to decrypt a given cipher text.
  *

@@ -58,7 +58,14 @@ public final class Bit {
      * @return <code>true</code> if the bit is '1' and <code>false</code> otherwise
      */
     public static boolean getXthBit(int value, int pos) {
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (value >= -128);//ensures that the value can be written in byte
+        assert (value <= 127);
+        assert (pos >= 0);//ensures that the pos is possible
+        assert (pos <= 31);
+        int filtre = 0b1;
+        filtre = filtre << pos;
+        int reste = value & filtre;
+        return reste != 0b0;
     }
 
     /**
@@ -68,7 +75,7 @@ public final class Bit {
      * @return <code>true</code> if the bit is '1' and <code>false</code> otherwise
      */
     public static boolean getLSB(int value) {
-        return Helper.fail("NOT IMPLEMENTED");
+        return getXthBit(value, 0);
     }
 
     // ============================================================================================

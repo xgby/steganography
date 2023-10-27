@@ -1,0 +1,4 @@
+# Vscode
+.vscode/
+*.json
+*.idea

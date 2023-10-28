@@ -36,7 +36,19 @@ public final class Bit {
      * @return embedded value
      */
     public static int embedInXthBit(int value, boolean m, int pos) {
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (pos>= 0);//ensures that the pos is possible
+        assert (pos <=31);
+        if (m){
+            int filtre = 0b1;
+            filtre = filtre << pos;
+            value = value | filtre;
+        }else{
+            int filtre = 0b1;
+            filtre = filtre << pos;//build a byte with 1 in pos 
+            filtre = ~filtre;//inverse the 0 and the 1
+            value = value & filtre;
+        }
+        return value;
     }
 
     /**
@@ -47,7 +59,7 @@ public final class Bit {
      * @return embedded value
      */
     public static int embedInLSB(int value, boolean m){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Bit.embedInXthBit(value, m, 0);
     }
 
     /**
@@ -58,8 +70,6 @@ public final class Bit {
      * @return <code>true</code> if the bit is '1' and <code>false</code> otherwise
      */
     public static boolean getXthBit(int value, int pos) {
-        assert (value >= -128);//ensures that the value can be written in byte
-        assert (value <= 127);
         assert (pos >= 0);//ensures that the pos is possible
         assert (pos <= 31);
         int filtre = 0b1;
@@ -75,7 +85,7 @@ public final class Bit {
      * @return <code>true</code> if the bit is '1' and <code>false</code> otherwise
      */
     public static boolean getLSB(int value) {
-        return getXthBit(value, 0);
+        return Bit.getXthBit(value, 0);
     }
 
     // ============================================================================================

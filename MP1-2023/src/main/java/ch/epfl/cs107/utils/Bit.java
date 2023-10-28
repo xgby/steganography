@@ -133,7 +133,13 @@ public final class Bit {
      * @return the byte representation of the bit array
      */
     public static byte toByte(boolean[] bitArray){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (bitArray != null);
+        assert (bitArray.length == 8);
+        int constructionByte = 0;
+        for (int i = 0; i < 8; ++i){
+            constructionByte = embedInXthBit((int)constructionByte, bitArray[i], 7-i);
+        }
+        return (byte)constructionByte;
     }
 
 }

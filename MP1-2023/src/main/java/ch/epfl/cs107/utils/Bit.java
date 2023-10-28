@@ -109,7 +109,11 @@ public final class Bit {
      * @return bit array representation of the value
      */
     public static boolean[] toBitArray(byte value){
-        return Helper.fail("NOT IMPLEMENTED");
+        boolean[] bitArray = new boolean[8];
+        for (int i = 0; i<8; ++i){
+            bitArray[7-i] = Bit.getXthBit(value, i);
+        }
+        return bitArray;
     }
 
     /**

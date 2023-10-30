@@ -40,6 +40,22 @@ public final class Image {
         return Helper.fail("NOT IMPLEMENTED");
     }
 
+    /*
+     * Extract the wanted part of the pixel
+     * @param pixel packed value of the pixel
+     * @param pos wanted position in the pixel
+     * @return the byte code for the wanted part of the pixel
+     * 
+     */
+    public static byte getPixelShorted(int pixel, int pos){
+        boolean[] argb = new boolean[8];
+        for (int i = 0; i < 8; ++i){
+            argb[i] = Bit.getXthBit(pixel, 31-(pos+i));
+        }
+        byte shorted = Bit.toByte(argb);
+        return shorted;
+    }
+
     /**
      * Extract the alpha component of a given pixel
      *
@@ -47,7 +63,7 @@ public final class Image {
      * @return the alpha component of the pixel
      */
     public static byte alpha(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Image.getPixelShorted(pixel, 0);
     }
 
     /**
@@ -57,7 +73,7 @@ public final class Image {
      * @return the red component of the pixel
      */
     public static byte red(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Image.getPixelShorted(pixel, 8);
     }
 
     /**
@@ -67,7 +83,7 @@ public final class Image {
      * @return the green component of the pixel
      */
     public static byte green(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Image.getPixelShorted(pixel, 16);
     }
 
     /**
@@ -77,7 +93,7 @@ public final class Image {
      * @return the blue component of the pixel
      */
     public static byte blue(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Image.getPixelShorted(pixel, 24);
     }
 
     /**

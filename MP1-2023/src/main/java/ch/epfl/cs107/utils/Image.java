@@ -157,7 +157,13 @@ public final class Image {
      * @return the gray scale version of the image
      */
     public static int[][] toGray(int[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (image != null);
+        for (int i = 0; i < image.length;++i){
+            for (int j = 0; j < image[i].length;++j){
+                image[i][j] = Image.gray(image[i][j]);
+            }
+        }
+        return image;
     }
 
     /**
@@ -168,7 +174,14 @@ public final class Image {
      * @return binary representation of the image
      */
     public static boolean[][] toBinary(int[][] image, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (image != null);
+        boolean[][] imageBinary = new boolean[image.length][image[0].length];
+        for (int i = 0; i < image.length;++i){
+            for (int j = 0; j < image[i].length;++j){
+                imageBinary[i][j] = Image.binary(image[i][j], threshold);
+            }
+        }
+        return imageBinary;
     }
 
     /**
@@ -178,7 +191,14 @@ public final class Image {
      * @return <b>gray ARGB</b> representation
      */
     public static int[][] fromGray(int[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        for (int i = 0; i < image.length; ++i){
+            for (int j = 0; j < image[0].length; ++j){
+                int gray = image[i][j];
+                byte grey = (byte)gray;
+                image[i][j] = Image.argb((byte)0xFF, grey, grey, grey);
+            }
+        }
+        return image;
     }
 
     /**
@@ -188,7 +208,14 @@ public final class Image {
      * @return <b>black and white ARGB</b> representation
      */
     public static int[][] fromBinary(boolean[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        int[][] imageGray = new int[image.length][image[0].length];
+        for (int i = 0; i < image.length; ++i){
+            for (int j = 0; j < image[0].length; ++j){
+                byte value = (byte)(image[i][j]? 255: 0);
+                imageGray[i][j] = Image.argb((byte)0xFF, value, value, value);
+            }
+        }
+        return imageGray;
     }
 
 }

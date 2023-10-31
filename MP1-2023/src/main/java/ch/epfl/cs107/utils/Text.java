@@ -35,7 +35,8 @@ public final class Text {
      * @param str String to convert
      * @return bytes representation of the String in the <b>UTF-8</b> format
      */
-    public static byte[] toBytes(String str){
+    public static byte[] toBytes(String str) {
+
         return str.getBytes(StandardCharsets.UTF_8);
     }
 
@@ -45,8 +46,19 @@ public final class Text {
      * @param str String to convert
      * @return <b>UTF-8</b> representation of the string in the <b>bit array</b> format
      */
+
     public static boolean[] toBitArray(String str){
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] bytes = toBytes(str);
+        boolean[] bitArray = new boolean[bytes.length * 8];  // 8 bits pour chaque byte
+
+        for (int i = 0; i < bytes.length; i++) {
+            boolean[] byteAsBits = Bit.toBitArray(bytes[i]);
+            for (int j = 0; j < 8; j++) {
+                bitArray[i * 8 + j] = byteAsBits[j];
+            }
+        }
+
+        return bitArray;
     }
 
     /**
@@ -64,7 +76,22 @@ public final class Text {
      * @return <b>UTF-8 String</b> representation of the bit array
      */
     public static String toString(boolean[] bitArray) {
-        return Helper.fail("NOT IMPLEMENTED");
-    }
 
+        assert bitArray != null;
+
+        int byteCount = bitArray.length / 8;
+        byte[] bytes = new byte[byteCount];
+
+        for (int i = 0; i < byteCount; i++) {
+            boolean[] byteAsBits = new boolean[8];
+            for (int j = 0; j < 8; j++) {
+                byteAsBits[j] = bitArray[i * 8 + j];
+            }
+            bytes[i] = Bit.toByte(byteAsBits);
+        }
+
+        return toString(bytes);
+    }
 }
+
+

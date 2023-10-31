@@ -28,6 +28,23 @@ public final class Image {
     // ============================================================================================
 
     /**
+     * Build a given pixel value from its respective component
+     *
+     * @param pixel the construction of the pixel
+     * @param argb the respective component of the pixel
+     * @param pos the position of the component in the pixel
+     * @return packed value of the pixel
+     */
+    public static int pixelReconstruction(int pixel, byte argb, int pos){
+        boolean m = false;
+        for (int i = 0; i < 8; ++i){
+            m = Bit.getXthBit(argb, i);
+            pixel = Bit.embedInXthBit(pixel, m, pos+i);
+        }
+        return pixel;
+    }
+    
+    /**
      * Build a given pixel value from its respective components
      *
      * @param alpha alpha component of the pixel
@@ -37,7 +54,12 @@ public final class Image {
      * @return packed value of the pixel
      */
     public static int argb(byte alpha, byte red, byte green, byte blue){
-        return Helper.fail("NOT IMPLEMENTED");
+        int pixel = 0b0;
+        pixel = Image.pixelReconstruction(pixel, alpha, 24);
+        pixel = Image.pixelReconstruction(pixel, red, 16);
+        pixel = Image.pixelReconstruction(pixel, green, 8);
+        pixel = Image.pixelReconstruction(pixel, blue, 0);
+        return pixel;
     }
 
     /*

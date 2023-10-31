@@ -125,7 +125,12 @@ public final class Image {
      * @return gray scaling of the given pixel
      */
     public static int gray(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        int moyenne = 0;
+        moyenne += Byte.toUnsignedInt(red(pixel));
+        moyenne += Byte.toUnsignedInt(green(pixel));
+        moyenne += Byte.toUnsignedInt(blue(pixel));
+        moyenne /= 3.0;
+        return moyenne;
     }
 
     /**
@@ -136,7 +141,9 @@ public final class Image {
      * @return binary representation of a pixel
      */
     public static boolean binary(int gray, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (gray <=255);//assure that gray is between 0 and 255
+        assert (gray >= 0);
+        return gray(gray) >= threshold;
     }
 
     // ============================================================================================

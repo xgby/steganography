@@ -175,6 +175,10 @@ public final class Image {
      */
     public static boolean[][] toBinary(int[][] image, int threshold){
         assert (image != null);
+        for (int i = 1; i < image.length;++i){
+            assert (image[i-1].length == image[i].length);
+            
+        }
         boolean[][] imageBinary = new boolean[image.length][image[0].length];
         for (int i = 0; i < image.length;++i){
             for (int j = 0; j < image[i].length;++j){

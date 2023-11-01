@@ -1,6 +1,7 @@
 package ch.epfl.cs107.stegano;
 
 import ch.epfl.cs107.Helper;
+import ch.epfl.cs107.utils.Bit;
 
 import static ch.epfl.cs107.utils.Text.*;
 import static ch.epfl.cs107.utils.Image.*;
@@ -56,7 +57,23 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedBW(int[][] cover, boolean[][] load){
-        return Helper.fail("NOT IMPLEMENTED");
+        ImageSteganography.assertions(cover);
+        int coverLen = cover.length;
+        int loadLen = load.length;
+        assert (load != null);
+        assert (load[0] != null);
+        for (int i = 1; i < loadLen; ++i){
+            assert (load[i] != null);
+            assert (load[i-1].length == load[i].length);
+        }
+        assert (loadLen<=coverLen);
+        int[][] image = new int[coverLen][cover[0].length];
+        for (int i = 0; i < loadLen; ++i){
+            for (int j = 0; j < load[0].length; ++j){
+                image[i][j] = Bit.embedInLSB(cover[i][j], load[i][j]);
+            }
+        }
+        return image;
     }
 
     // ============================================================================================
@@ -70,6 +87,19 @@ public final class ImageSteganography {
      */
     public static boolean[][] revealBW(int[][] image) {
         return Helper.fail("NOT IMPLEMENTED");
+    }
+
+        /**
+     * Assure that the given image is correct
+     * @param image Image to assure
+     */
+    public static void assertions(int[][]image){
+        assert (image != null);
+        assert (image[0] != null);
+        for (int i = 1; i < image.length; ++i){
+            assert (image[i] != null);
+            assert (image[i-1].length == image[i].length);
+        }
     }
 
 }

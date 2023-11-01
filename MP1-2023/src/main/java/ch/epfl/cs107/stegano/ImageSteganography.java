@@ -2,6 +2,7 @@ package ch.epfl.cs107.stegano;
 
 import ch.epfl.cs107.Helper;
 import ch.epfl.cs107.utils.Bit;
+import ch.epfl.cs107.utils.Image;
 
 import static ch.epfl.cs107.utils.Text.*;
 import static ch.epfl.cs107.utils.Image.*;
@@ -47,7 +48,15 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedGray(int[][] cover, int[][] grayImage, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        ImageSteganography.assertions(cover);
+        ImageSteganography.assertions(grayImage);
+        int grayImageLen = grayImage.length;
+        int grayImage0Len = grayImage[0].length;
+        boolean[][] imageBinary = new boolean[grayImageLen][grayImage0Len];
+        imageBinary = Image.toBinary(grayImage, threshold);
+        int[][] image = new int[grayImageLen][grayImage0Len];
+        image = ImageSteganography.embedBW(cover, imageBinary);
+        return image;
     }
 
     /**

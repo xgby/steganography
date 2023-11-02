@@ -37,7 +37,11 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        ImageSteganography.assertions(cover);
+        ImageSteganography.assertions(argbImage);
+        int[][] image = new int[argbImage.length][argbImage[0].length];
+        image = ImageSteganography.embedGray(cover, argbImage, threshold);
+        return image;
     }
 
     /**

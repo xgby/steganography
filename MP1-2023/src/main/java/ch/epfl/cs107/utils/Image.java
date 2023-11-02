@@ -28,6 +28,23 @@ public final class Image {
     // ============================================================================================
 
     /**
+     * Build a given pixel value from its respective component
+     *
+     * @param pixel the construction of the pixel
+     * @param argb the respective component of the pixel
+     * @param pos the position of the component in the pixel
+     * @return packed value of the pixel
+     */
+    public static int pixelReconstruction(int pixel, byte argb, int pos){
+        boolean m = false;
+        for (int i = 0; i < 8; ++i){
+            m = Bit.getXthBit(argb, i);
+            pixel = Bit.embedInXthBit(pixel, m, pos+i);
+        }
+        return pixel;
+    }
+    
+    /**
      * Build a given pixel value from its respective components
      *
      * @param alpha alpha component of the pixel
@@ -37,7 +54,28 @@ public final class Image {
      * @return packed value of the pixel
      */
     public static int argb(byte alpha, byte red, byte green, byte blue){
-        return Helper.fail("NOT IMPLEMENTED");
+        int pixel = 0b0;
+        pixel = Image.pixelReconstruction(pixel, alpha, 24);
+        pixel = Image.pixelReconstruction(pixel, red, 16);
+        pixel = Image.pixelReconstruction(pixel, green, 8);
+        pixel = Image.pixelReconstruction(pixel, blue, 0);
+        return pixel;
+    }
+
+    /*
+     * Extract the wanted part of the pixel
+     * @param pixel packed value of the pixel
+     * @param pos wanted position in the pixel
+     * @return the byte code for the wanted part of the pixel
+     * 
+     */
+    public static byte getPixelShorted(int pixel, int pos){
+        boolean[] argb = new boolean[8];
+        for (int i = 0; i < 8; ++i){
+            argb[i] = Bit.getXthBit(pixel, 31-(pos+i));
+        }
+        byte shorted = Bit.toByte(argb);
+        return shorted;
     }
 
     /**
@@ -47,7 +85,7 @@ public final class Image {
      * @return the alpha component of the pixel
      */
     public static byte alpha(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Image.getPixelShorted(pixel, 0);
     }
 
     /**
@@ -57,7 +95,7 @@ public final class Image {
      * @return the red component of the pixel
      */
     public static byte red(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Image.getPixelShorted(pixel, 8);
     }
 
     /**
@@ -67,7 +105,7 @@ public final class Image {
      * @return the green component of the pixel
      */
     public static byte green(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Image.getPixelShorted(pixel, 16);
     }
 
     /**
@@ -77,7 +115,7 @@ public final class Image {
      * @return the blue component of the pixel
      */
     public static byte blue(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        return Image.getPixelShorted(pixel, 24);
     }
 
     /**
@@ -87,7 +125,12 @@ public final class Image {
      * @return gray scaling of the given pixel
      */
     public static int gray(int pixel){
-        return Helper.fail("NOT IMPLEMENTED");
+        int moyenne = 0;
+        moyenne += Byte.toUnsignedInt(red(pixel));
+        moyenne += Byte.toUnsignedInt(green(pixel));
+        moyenne += Byte.toUnsignedInt(blue(pixel));
+        moyenne /= 3.0;
+        return moyenne;
     }
 
     /**
@@ -98,7 +141,9 @@ public final class Image {
      * @return binary representation of a pixel
      */
     public static boolean binary(int gray, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (gray <=255);//assure that gray is between 0 and 255
+        assert (gray >= 0);
+        return gray(gray) >= threshold;
     }
 
     // ============================================================================================
@@ -112,7 +157,13 @@ public final class Image {
      * @return the gray scale version of the image
      */
     public static int[][] toGray(int[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (image != null);
+        for (int i = 0; i < image.length;++i){
+            for (int j = 0; j < image[i].length;++j){
+                image[i][j] = Image.gray(image[i][j]);
+            }
+        }
+        return image;
     }
 
     /**
@@ -123,7 +174,18 @@ public final class Image {
      * @return binary representation of the image
      */
     public static boolean[][] toBinary(int[][] image, int threshold){
-        return Helper.fail("NOT IMPLEMENTED");
+        assert (image != null);
+        for (int i = 1; i < image.length;++i){
+            assert (image[i-1].length == image[i].length);
+            
+        }
+        boolean[][] imageBinary = new boolean[image.length][image[0].length];
+        for (int i = 0; i < image.length;++i){
+            for (int j = 0; j < image[i].length;++j){
+                imageBinary[i][j] = Image.binary(image[i][j], threshold);
+            }
+        }
+        return imageBinary;
     }
 
     /**
@@ -133,7 +195,14 @@ public final class Image {
      * @return <b>gray ARGB</b> representation
      */
     public static int[][] fromGray(int[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        for (int i = 0; i < image.length; ++i){
+            for (int j = 0; j < image[0].length; ++j){
+                int gray = image[i][j];
+                byte grey = (byte)gray;
+                image[i][j] = Image.argb((byte)0xFF, grey, grey, grey);
+            }
+        }
+        return image;
     }
 
     /**
@@ -143,7 +212,14 @@ public final class Image {
      * @return <b>black and white ARGB</b> representation
      */
     public static int[][] fromBinary(boolean[][] image){
-        return Helper.fail("NOT IMPLEMENTED");
+        int[][] imageGray = new int[image.length][image[0].length];
+        for (int i = 0; i < image.length; ++i){
+            for (int j = 0; j < image[0].length; ++j){
+                byte value = (byte)(image[i][j]? 255: 0);
+                imageGray[i][j] = Image.argb((byte)0xFF, value, value, value);
+            }
+        }
+        return imageGray;
     }
 
 }

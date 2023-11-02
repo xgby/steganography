@@ -36,7 +36,7 @@ public final class Bit {
      * @return embedded value
      */
     public static int embedInXthBit(int value, boolean m, int pos) {
-        assert (pos>= 0);//ensures that the pos is possible
+        assert (pos >= 0);//ensures that the pos is possible
         assert (pos <=31);
         if (m){
             int filtre = 0b1;

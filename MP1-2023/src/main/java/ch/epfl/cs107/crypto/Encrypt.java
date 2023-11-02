@@ -10,7 +10,7 @@ import static ch.epfl.cs107.stegano.TextSteganography.*;
 import static ch.epfl.cs107.crypto.Encrypt.*;
 import static ch.epfl.cs107.crypto.Decrypt.*;
 import static ch.epfl.cs107.Main.*;
-
+import java.util.Arrays;
 /**
  * <b>Task 2: </b>Utility class to encrypt a given plain text.
  *
@@ -36,8 +36,18 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] caesar(byte[] plainText, byte key) {
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] encoded = new byte[plainText.length];    //tableau 'encoded' de même taille que le texte 'plainText'
+        for (int i = 0; i < plainText.length; i++) {    //parcours de chaque élément du tableau 'plainText'
+            int shifted = (plainText[i] + key);         // pour chaque élément du tableau on ajoute la valeur de 'key' au byte (operation effectuée sur des int)
+
+            encoded[i] = (byte) shifted;                // conversion du résultat de l'addition en byte -> stocké dans le tableau encoded
+                                                        // La conversion en byte gère le "modulo 256" en raison de la saturation
+        }
+        return encoded;
     }
+
+
+
 
     // ============================================================================================
     // =============================== VIGENERE'S ENCRYPTION ======================================
@@ -52,8 +62,21 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] vigenere(byte[] plainText, byte[] keyword) {
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] encoded = new byte[plainText.length];
+        for (int i = 0; i < plainText.length; i++) {
+            int keyIndex = i % keyword.length;          // calcul de l'indice 'keyIndex' dans la clé 'keyword' qui correspond à l'indice courant du 'plainText'
+            int encodedByte = ((plainText[i] & 0xFF) + (keyword[keyIndex] & 0xFF)) % 256;       //cryptage du byte en ajoutant la valeur du byte correspondant dans la clé 'keyword'.
+                                                                                                    // On assure que le byte est traité comme une valeur non signée pour le calcul.
+            if (encodedByte > 127) { // Réajustement si la valeur dépasse la plage des bytes
+                encodedByte -= 256;
+            }
+
+            encoded[i] = (byte) encodedByte;    // résultat converti en byte et stocké dans le tableau 'encoded'
+        }
+        return encoded;
     }
+
+
 
     // ============================================================================================
     // =================================== CBC'S ENCRYPTION =======================================
@@ -66,8 +89,29 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] cbc(byte[] plainText, byte[] iv) {
-        return Helper.fail("NOT IMPLEMENTED");
+
+        int blockSize = iv.length;
+        byte[] encrypted = new byte[plainText.length];
+        byte[] previousBlock = Arrays.copyOf(iv, blockSize);
+
+        for (int i = 0; i < plainText.length; i += blockSize) {
+            byte[] currentBlock = Arrays.copyOfRange(plainText, i, Math.min(plainText.length, i + blockSize));
+
+            // XOR the current block with the previous block (or IV for the first block)
+            for (int j = 0; j < currentBlock.length; j++) {
+                currentBlock[j] ^= previousBlock[j];
+            }
+
+            // Copy the encrypted block into the 'encrypted' array
+            System.arraycopy(currentBlock, 0, encrypted, i, currentBlock.length);
+
+            // Update the 'previousBlock' for the next iteration
+            previousBlock = Arrays.copyOf(currentBlock, blockSize);
+        }
+
+        return encrypted;
     }
+
 
     // ============================================================================================
     // =================================== XOR'S ENCRYPTION =======================================
@@ -80,8 +124,15 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] xor(byte[] plainText, byte key) {
-        return Helper.fail("NOT IMPLEMENTED");
+        byte[] cipherText = new byte[plainText.length];    // Création d'un tableau pour le texte chiffré
+
+        for (int i = 0; i < plainText.length; i++) {       //parcours de chaque élément du tableau 'plainText'
+            cipherText[i] = (byte) (plainText[i] ^ key);  // Application du XOR avec la clé sur chaque byte
+        }
+
+        return cipherText;
     }
+
 
     // ============================================================================================
     // =================================== ONETIME'S PAD ENCRYPTION ===============================
@@ -95,7 +146,13 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] oneTimePad(byte[] plainText, byte[] pad) {
-        return Helper.fail("NOT IMPLEMENTED");
+        assert pad.length >= plainText.length : "The pad must be at least as long as the plain text.";
+
+        byte[] encoded = new byte[plainText.length];    //tableau pour stocker le texte chiffré
+        for (int i = 0; i < plainText.length; i++) {
+            encoded[i] = (byte) (plainText[i] ^ pad[i]);    // operation XOR effectuée entre chaque byte du texte et le byte correspondant du pad, stocké dans le tableau 'encoded'
+        }
+        return encoded;
     }
 
     /**
@@ -105,7 +162,12 @@ public final class Encrypt {
      * @param result Array containing the result after the execution
      */
     public static void oneTimePad(byte[] plainText, byte[] pad, byte[] result) {
-        Helper.fail("NOT IMPLEMENTED");
+        assert pad.length >= plainText.length : "The pad must be at least as long as the plain text.";
+        assert result.length >= plainText.length : " Result array is not long enough.";
+
+        for (int i = 0; i < plainText.length; i++) {
+            result[i] = (byte) (plainText[i] ^ pad[i]);     // opération XOR entre chaque byte du 'plainText' et le 'pad' correspondant, résultat stocké dans le tableau 'result'
+        }
     }
 
 }

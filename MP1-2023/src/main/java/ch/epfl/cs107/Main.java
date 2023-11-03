@@ -49,7 +49,6 @@ public final class Main {
      * @implNote PLEASE UNCOMMENT EACH ASSERTION TO CHECK IF YOUR IMPLEMENTATION IS WORKING
      */
     public static void main(String[] args) {
-
         // ========== Test Bit ==========
         assert testXthBit();
         assert testGetLSB();
@@ -81,8 +80,9 @@ public final class Main {
         // ========== Test Steganography Methods ==========
         assert testEmbedBWImage();
         assert testEmbedText();
-        //assert testImageSteganographyWithImages("the-starry-night");
+        assert testImageSteganographyWithImages("the-starry-night");
         Helper.dialog("Tests ", "ImageSteganography passed");
+
     }
 
     // ============================================================================================

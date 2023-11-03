@@ -56,8 +56,14 @@ public final class ImageSteganography {
         ImageSteganography.assertions(grayImage);
         int grayImageLen = grayImage.length;
         int grayImage0Len = grayImage[0].length;
+        int[][] greyImage = new int[grayImageLen][grayImage0Len];
+        for (int i = 0; i < grayImageLen; ++i){
+            for (int j = 0; j <grayImage0Len; ++j){
+                   greyImage[i][j] = Image.gray(grayImage[i][j]);
+            }
+        }
         boolean[][] imageBinary = new boolean[grayImageLen][grayImage0Len];
-        imageBinary = Image.toBinary(grayImage, threshold);
+        imageBinary = Image.toBinary(greyImage, threshold);
         int[][] image = new int[grayImageLen][grayImage0Len];
         image = ImageSteganography.embedBW(cover, imageBinary);
         return image;

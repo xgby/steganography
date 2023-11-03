@@ -129,7 +129,7 @@ public final class Image {
         moyenne += Byte.toUnsignedInt(red(pixel));
         moyenne += Byte.toUnsignedInt(green(pixel));
         moyenne += Byte.toUnsignedInt(blue(pixel));
-        moyenne /= 3.0;
+        moyenne /= 3;
         return moyenne;
     }
 

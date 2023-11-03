@@ -143,7 +143,7 @@ public final class Image {
     public static boolean binary(int gray, int threshold){
         assert (gray <=255);//assure that gray is between 0 and 255
         assert (gray >= 0);
-        return gray(gray) >= threshold;
+        return gray >= threshold;
     }
 
     // ============================================================================================

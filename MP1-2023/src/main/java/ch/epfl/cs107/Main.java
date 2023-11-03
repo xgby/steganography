@@ -56,7 +56,7 @@ public final class Main {
         assert testEmbedInLSB();
         assert testByteConversion();
         // ========== Test Text ==========
-        //assert testToBitArray();
+        assert testToBitArray();
         Helper.dialog("Tests", "Bit and Text manipulation passed");
         // ========== Test Image ==========
         assert testConversionARGBInt();
@@ -67,8 +67,8 @@ public final class Main {
         assert testImageFromGray();
         assert testImageFromBinary();
         Helper.dialog("Tests ", "Image manipulation passed");
-        //assert testWithRealImage("image-formats");
-        //assert testBinaryWithRealImage("image-formats");
+        assert testWithRealImage("image-formats");
+        assert testBinaryWithRealImage("image-formats");
         Helper.dialog("Tests ", "Image manipulation with images from 'image-formats' passed");
         // ========== Test Cryptography Methods ==========
         String message = "La vie est un long fleuve tranquille :-)";

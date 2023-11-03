@@ -32,11 +32,11 @@ public final class ImageSteganography {
     /**
      * Embed an ARGB image on another ARGB image (the cover)
      * @param cover Cover image
-     * @param image Embedded image
+     * @param argbImage Embedded image
      * @param threshold threshold to use for binary conversion
      * @return ARGB image with the image embedded on the cover
      */
-    public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){
+    public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){//DONT PASSED THE TEST REAL IMAGE
         ImageSteganography.assertions(cover);
         ImageSteganography.assertions(argbImage);
         int[][] image = new int[argbImage.length][argbImage[0].length];
@@ -47,7 +47,7 @@ public final class ImageSteganography {
     /**
      * Embed a Gray scaled image on another ARGB image (the cover)
      * @param cover Cover image
-     * @param image Embedded image
+     * @param grayImage Embedded image
      * @param threshold threshold to use for binary conversion
      * @return ARGB image with the image embedded on the cover
      */
@@ -98,11 +98,20 @@ public final class ImageSteganography {
      * @param image Image to reveal from
      * @return binary representation of the hidden image
      */
-    public static boolean[][] revealBW(int[][] image) {
-        return Helper.fail("NOT IMPLEMENTED");
+    public static boolean[][] revealBW(int[][] image) { //DONTWORK!!!!!!!!!!!!!!!!!!!!!
+        ImageSteganography.assertions(image);
+        int imageLen = image.length;
+        int image0Len = image[0].length;
+        boolean[][] newImage = new boolean[imageLen][image0Len];
+        for (int i = 0; i < imageLen; ++i){
+            for (int j = 0; j < image0Len; ++j){
+                newImage[i][j] = Bit.getLSB(image[i][j]);
+            }
+        }
+        return newImage;
     }
 
-        /**
+    /**
      * Assure that the given image is correct
      * @param image Image to assure
      */

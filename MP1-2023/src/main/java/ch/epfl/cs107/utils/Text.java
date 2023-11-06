@@ -51,9 +51,9 @@ public final class Text {
         byte[] bytes = toBytes(str);                             // conversion de la chaîne de caractères en un tableau de bytes
         boolean[] bitArray = new boolean[bytes.length * 8];     // tableau de 8 booléans 8 fois plus grand que le nombre de bytes pour contenir les bits individuels de chaque byte
 
-        for (int i = 0; i < bytes.length; i++) {
+        for (int i = 0; i < bytes.length; ++i) {
             boolean[] byteAsBits = Bit.toBitArray(bytes[i]);    // conversion de chaque byte en un tableau de 8 booléans (8 bits pour chaque byte)
-            for (int j = 0; j < 8; j++) {
+            for (int j = 0; j < 8; ++j) {
                 bitArray[i * 8 + j] = byteAsBits[j];                // Chaque bit du tableau byteAsBits est copié dans la position correcte du tableau de booléens bitArray. L'indice est calculé en prenant l'indice du byte en cours (i), le multipliant par 8 (nombre de bits par byte), puis en ajoutant l'indice du bit (j) pour obtenir la position correcte dans le bitArray.
             }
         }
@@ -82,10 +82,10 @@ public final class Text {
         int byteCount = bitArray.length / 8;            // calcul combien de bytes seront necessaires
         byte[] bytes = new byte[byteCount];             // nouveau tableau de bytes créé pour stocker les bytes qui seront formés à partir des bits
 
-        for (int i = 0; i < byteCount; i++) {
+        for (int i = 0; i < byteCount; ++i) {
 
             boolean[] byteAsBits = new boolean[8];         // Pour chaque byte, création d'un nouveau tableau de 8 booléens qui stockera les bits correspondants à ce byte spécifique
-            for (int j = 0; j < 8; j++) {
+            for (int j = 0; j < 8; ++j) {
                 byteAsBits[j] = bitArray[i * 8 + j];        // On affecte à chaque position du tableau byteAsBits le bit correspondant du tableau bitArray
             }
             bytes[i] = Bit.toByte(byteAsBits);          // utilisation de la fonction  'toByte' du fichier 'Bit.java', convertion des 8 bits en un byte réel, stocké dans le tableau de bytes bytes à l'indice actuel i

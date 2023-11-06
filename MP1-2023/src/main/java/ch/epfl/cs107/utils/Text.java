@@ -37,7 +37,7 @@ public final class Text {
      */
     public static byte[] toBytes(String str) {
 
-        return str.getBytes(StandardCharsets.UTF_8);        // convertion d'une chaîne de caractères en un tableau de bytes, en utilisant l'encodage UTF-8
+        return str.getBytes(StandardCharsets.UTF_8);        // conversion of a string into an array of bytes, using UTF-8 encoding
     }
 
     /**
@@ -47,14 +47,14 @@ public final class Text {
      * @return <b>UTF-8</b> representation of the string in the <b>bit array</b> format
      */
 
-    public static boolean[] toBitArray(String str){               // utilisation de la fonction  'toBitArray' du fichier 'Bit.java'
-        byte[] bytes = toBytes(str);                             // conversion de la chaîne de caractères en un tableau de bytes
-        boolean[] bitArray = new boolean[bytes.length * 8];     // tableau de 8 booléans 8 fois plus grand que le nombre de bytes pour contenir les bits individuels de chaque byte
+    public static boolean[] toBitArray(String str){               // use of the 'toBitArray' function from the 'Bit.java' file
+        byte[] bytes = toBytes(str);                             // conversion of the string into an array of bytes
+        boolean[] bitArray = new boolean[bytes.length * 8];     // an array of 8 booleans 8 times larger than the number of bytes to contain the individual bits of each byte
 
         for (int i = 0; i < bytes.length; ++i) {
-            boolean[] byteAsBits = Bit.toBitArray(bytes[i]);    // conversion de chaque byte en un tableau de 8 booléans (8 bits pour chaque byte)
+            boolean[] byteAsBits = Bit.toBitArray(bytes[i]);    // conversion of each byte into an array of 8 booleans (8 bits for each byte)
             for (int j = 0; j < 8; ++j) {
-                bitArray[i * 8 + j] = byteAsBits[j];                // Chaque bit du tableau byteAsBits est copié dans la position correcte du tableau de booléens bitArray. L'indice est calculé en prenant l'indice du byte en cours (i), le multipliant par 8 (nombre de bits par byte), puis en ajoutant l'indice du bit (j) pour obtenir la position correcte dans le bitArray.
+                bitArray[i * 8 + j] = byteAsBits[j];                // Each bit of the byteAsBits array is copied into the correct position of the boolean array bitArray. The index is calculated by taking the current byte's index (i), multiplying it by 8 (number of bits per byte), then adding the bit's index (j) to get the correct position in the bitArray
             }
         }
 
@@ -77,21 +77,21 @@ public final class Text {
      */
     public static String toString(boolean[] bitArray) {
 
-        assert bitArray != null;                        // assurer que le tableau de bits n'est pas nul
+        assert bitArray != null;                        // ensure that the bit array is not null
 
-        int byteCount = bitArray.length / 8;            // calcul combien de bytes seront necessaires
-        byte[] bytes = new byte[byteCount];             // nouveau tableau de bytes créé pour stocker les bytes qui seront formés à partir des bits
+        int byteCount = bitArray.length / 8;            // calculate how many bytes will be necessary
+        byte[] bytes = new byte[byteCount];             // a new array of bytes is created to store the bytes that will be formed from the bits
 
         for (int i = 0; i < byteCount; ++i) {
 
-            boolean[] byteAsBits = new boolean[8];         // Pour chaque byte, création d'un nouveau tableau de 8 booléens qui stockera les bits correspondants à ce byte spécifique
+            boolean[] byteAsBits = new boolean[8];         // For each byte, creation of a new array of 8 booleans that will store the bits corresponding to that specific byte
             for (int j = 0; j < 8; ++j) {
-                byteAsBits[j] = bitArray[i * 8 + j];        // On affecte à chaque position du tableau byteAsBits le bit correspondant du tableau bitArray
+                byteAsBits[j] = bitArray[i * 8 + j];        // Each position of the byteAsBits array is assigned the corresponding bit from the bitArray
             }
-            bytes[i] = Bit.toByte(byteAsBits);          // utilisation de la fonction  'toByte' du fichier 'Bit.java', convertion des 8 bits en un byte réel, stocké dans le tableau de bytes bytes à l'indice actuel i
+            bytes[i] = Bit.toByte(byteAsBits);          // use of the 'toByte' function from the 'Bit.java' file, converting the 8 bits into an actual byte, stored in the byte array bytes at the current index i
         }
 
-        return toString(bytes);                         // convertion du tableau de bytes en une chaîne de caractères
+        return toString(bytes);                         // conversion of the array of bytes back into a string
     }
 }
 

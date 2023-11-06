@@ -109,9 +109,9 @@ public final class Bit {
      * @return bit array representation of the value
      */
     public static boolean[] toBitArray(byte value){
-        boolean[] bitArray = new boolean[8];
-        for (int i = 0; i<8; ++i){
-            bitArray[7-i] = Bit.getXthBit(value, i);
+        boolean[] bitArray = new boolean[8];                // Create a new boolean array of size 8 to represent the bits of the byte
+        for (int i = 0; i<8; ++i){                          // Loop over the 8 bits of the byte
+            bitArray[7-i] = Bit.getXthBit(value, i);        // Set the bit at the 7-i position in the array (to reverse the order since bits are usually read from the end)
         }
         return bitArray;
     }
@@ -133,13 +133,13 @@ public final class Bit {
      * @return the byte representation of the bit array
      */
     public static byte toByte(boolean[] bitArray){
-        assert (bitArray != null);
+        assert (bitArray != null);                      // Assert that the input array is not null and has exactly 8 elements
         assert (bitArray.length == 8);
-        int constructionByte = 0;
-        for (int i = 0; i < 8; ++i){
-            constructionByte = embedInXthBit((int)constructionByte, bitArray[i], 7-i);
+        int constructionByte = 0;                           // Initialize an integer to build the byte value
+        for (int i = 0; i < 8; ++i){                            // Loop over the 8 elements of the boolean array
+            constructionByte = embedInXthBit((int)constructionByte, bitArray[i], 7-i);  // Convert each boolean to a bit in the byte being constructed, setting it in the correct position
         }
-        return (byte)constructionByte;
+        return (byte)constructionByte;                      // Cast the constructed integer back to a byte and return it
     }
 
 }

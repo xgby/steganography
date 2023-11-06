@@ -41,16 +41,16 @@ public final class Decrypt {
         byte[] decoded = new byte[cipher.length];
         for (int i = 0; i < cipher.length; ++i) {
 
-            // Convertion en int pour éviter les problèmes de débordement
-            int decodedByte = ((cipher[i] & 0xFF) - (key & 0xFF)) % 256;    // conversion en une valeur entière non signée entre 0 et 255
-                                                                            // La taille de l'alphabet dans le cas des bytes est 256 (de -128 à 127)
-            if (decodedByte < 0) {          // Si le résultat est négatif, ramener dans l'intervalle [0, 255]
+            // Conversion to int to avoid overflow issues
+            int decodedByte = ((cipher[i] & 0xFF) - (key & 0xFF)) % 256;    // conversion to an unsigned integer value between 0 and 255
+                                                                            // The size of the alphabet in the case of bytes is 256 (from -128 to 127)
+            if (decodedByte < 0) {          // If the result is negative, bring it back into the range [0, 255]
                 decodedByte += 256;
             }
 
-            decodedByte = decodedByte > 127 ? decodedByte - 256 : decodedByte;  // Réajustement pour ramener dans l'intervalle [-128, 127]
+            decodedByte = decodedByte > 127 ? decodedByte - 256 : decodedByte;  // Readjustment to bring it back into the range [-128, 127]
 
-            decoded[i] = (byte) decodedByte;    // Convertion en byte et stockage dans le tableau 'decoded'
+            decoded[i] = (byte) decodedByte;    // Conversion to byte and storage in the 'decoded' array
         }
         return decoded;
     }
@@ -69,14 +69,14 @@ public final class Decrypt {
     public static byte[] vigenere(byte[] cipher, byte[] keyword) {
         byte[] decoded = new byte[cipher.length];
         for (int i = 0; i < cipher.length; ++i) {
-            int keyIndex = i % keyword.length;           // calcul de l'indice 'keyIndex' ppur l'utilisation de la clé 'keyword'
-            int decodedByte = ((cipher[i] & 0xFF) - (keyword[keyIndex] & 0xFF)) % 256;      // Décrypte le byte courant en soustrayant la valeur du byte de la clé 'keyword' du byte du message crypté 'cipher'
+            int keyIndex = i % keyword.length;           // calculation of the 'keyIndex' for the use of the 'keyword' key
+            int decodedByte = ((cipher[i] & 0xFF) - (keyword[keyIndex] & 0xFF)) % 256;      // Decrypts the current byte by subtracting the value of the 'keyword' key's byte from the encrypted message 'cipher' byte
 
-            if (decodedByte < 0) { // Ajustement si la valeur est négative
+            if (decodedByte < 0) { // Adjustment if the value is negative
                 decodedByte += 256;
             }
 
-            if (decodedByte > 127) { // Réajustement si la valeur dépasse la plage des bytes
+            if (decodedByte > 127) {  // Readjustment if the value exceeds the byte range
                 decodedByte -= 256;
             }
 
@@ -129,10 +129,10 @@ public final class Decrypt {
      * @return decoded message
      */
     public static byte[] xor(byte[] cipher, byte key) {
-        byte[] plainText = new byte[cipher.length];    // Création d'un tableau pour le texte déchiffré
+        byte[] plainText = new byte[cipher.length];    // Creation of an array for the decrypted text
 
-        for (int i = 0; i < cipher.length; ++i) {       //parcours du tableau 'cipher'
-            plainText[i] = (byte) (cipher[i] ^ key);  // Application du XOR avec la clé sur chaque byte du 'cipher'
+        for (int i = 0; i < cipher.length; ++i) {       // iteration over the 'cipher' array
+            plainText[i] = (byte) (cipher[i] ^ key);  // Applying XOR with the key on each byte of the 'cipher'
         }
 
         return plainText;
@@ -154,10 +154,10 @@ public final class Decrypt {
         // Assert that the pad is at least as long as the cipher
         assert pad.length >= cipher.length : "Pad is shorter than the cipher text.";
 
-        byte[] decoded = new byte[cipher.length];       //tableau contenant le message déchiffré
+        byte[] decoded = new byte[cipher.length];        // array containing the decrypted message
 
         for (int i = 0; i < cipher.length; ++i) {
-            decoded[i] = (byte) (cipher[i] ^ pad[i]);       // operation XOR effectuée entre chaque byte du message chiffré et le byte correspondant du pad, stocké dans le tableau 'decoded'
+            decoded[i] = (byte) (cipher[i] ^ pad[i]);       // XOR operation performed between each byte of the encrypted message and the corresponding byte of the pad, stored in the 'decoded' array
         }
 
         return decoded;

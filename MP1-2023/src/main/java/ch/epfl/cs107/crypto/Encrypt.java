@@ -36,12 +36,12 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] caesar(byte[] plainText, byte key) {
-        byte[] encoded = new byte[plainText.length];    //tableau 'encoded' de même taille que le texte 'plainText'
-        for (int i = 0; i < plainText.length; ++i) {    //parcours de chaque élément du tableau 'plainText'
-            int shifted = (plainText[i] + key);         // pour chaque élément du tableau on ajoute la valeur de 'key' au byte (operation effectuée sur des int)
+        byte[] encoded = new byte[plainText.length];    // 'encoded' array of the same size as the 'plainText' text
+        for (int i = 0; i < plainText.length; ++i) {    // iterate over each element of the 'plainText' array
+            int shifted = (plainText[i] + key);         // for each element of the array, we add the value of 'key' to the byte (operation performed on ints)
 
-            encoded[i] = (byte) shifted;                // conversion du résultat de l'addition en byte -> stocké dans le tableau encoded
-                                                        // La conversion en byte gère le "modulo 256" en raison de la saturation
+            encoded[i] = (byte) shifted;                // conversion of the addition result into a byte -> stored in the 'encoded' array
+                                                        // The conversion to byte handles "modulo 256" due to overflow
         }
         return encoded;
     }
@@ -64,14 +64,14 @@ public final class Encrypt {
     public static byte[] vigenere(byte[] plainText, byte[] keyword) {
         byte[] encoded = new byte[plainText.length];
         for (int i = 0; i < plainText.length; ++i) {
-            int keyIndex = i % keyword.length;          // calcul de l'indice 'keyIndex' dans la clé 'keyword' qui correspond à l'indice courant du 'plainText'
-            int encodedByte = ((plainText[i] & 0xFF) + (keyword[keyIndex] & 0xFF)) % 256;       //cryptage du byte en ajoutant la valeur du byte correspondant dans la clé 'keyword'.
-                                                                                                    // On assure que le byte est traité comme une valeur non signée pour le calcul.
-            if (encodedByte > 127) { // Réajustement si la valeur dépasse la plage des bytes
+            int keyIndex = i % keyword.length;          // calculation of the 'keyIndex' in the 'keyword' key corresponding to the current index of the 'plainText'
+            int encodedByte = ((plainText[i] & 0xFF) + (keyword[keyIndex] & 0xFF)) % 256;       // encryption of the byte by adding the value of the corresponding byte in the 'keyword' key.
+                                                                                                // Ensure that the byte is treated as an unsigned value for the calculation
+            if (encodedByte > 127) {        // Readjustment if the value exceeds the byte range
                 encodedByte -= 256;
             }
 
-            encoded[i] = (byte) encodedByte;    // résultat converti en byte et stocké dans le tableau 'encoded'
+            encoded[i] = (byte) encodedByte;    // result converted to byte and stored in the 'encoded' array.
         }
         return encoded;
     }
@@ -124,10 +124,10 @@ public final class Encrypt {
      * @return an encoded byte array
      */
     public static byte[] xor(byte[] plainText, byte key) {
-        byte[] cipherText = new byte[plainText.length];    // Création d'un tableau pour le texte chiffré
+        byte[] cipherText = new byte[plainText.length];    // Creation of an array for the encrypted text
 
-        for (int i = 0; i < plainText.length; ++i) {       //parcours de chaque élément du tableau 'plainText'
-            cipherText[i] = (byte) (plainText[i] ^ key);  // Application du XOR avec la clé sur chaque byte
+        for (int i = 0; i < plainText.length; ++i) {       // iterate over each element of the 'plainText' array
+            cipherText[i] = (byte) (plainText[i] ^ key);  // Applying XOR with the key on each byte
         }
 
         return cipherText;
@@ -148,9 +148,9 @@ public final class Encrypt {
     public static byte[] oneTimePad(byte[] plainText, byte[] pad) {
         assert pad.length >= plainText.length : "The pad must be at least as long as the plain text.";
 
-        byte[] encoded = new byte[plainText.length];    //tableau pour stocker le texte chiffré
+        byte[] encoded = new byte[plainText.length];    // array to store the encrypted text
         for (int i = 0; i < plainText.length; ++i) {
-            encoded[i] = (byte) (plainText[i] ^ pad[i]);    // operation XOR effectuée entre chaque byte du texte et le byte correspondant du pad, stocké dans le tableau 'encoded'
+            encoded[i] = (byte) (plainText[i] ^ pad[i]);    // XOR operation performed between each byte of the text and the corresponding byte of the pad, stored in the 'encoded' array
         }
         return encoded;
     }
@@ -166,7 +166,7 @@ public final class Encrypt {
         assert result.length >= plainText.length : " Result array is not long enough.";
 
         for (int i = 0; i < plainText.length; ++i) {
-            result[i] = (byte) (plainText[i] ^ pad[i]);     // opération XOR entre chaque byte du 'plainText' et le 'pad' correspondant, résultat stocké dans le tableau 'result'
+            result[i] = (byte) (plainText[i] ^ pad[i]);     // XOR operation between each byte of the 'plainText' and the corresponding 'pad', result stored in the 'result' array.
         }
     }
 

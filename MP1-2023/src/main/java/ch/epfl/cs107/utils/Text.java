@@ -47,7 +47,8 @@ public final class Text {
      * @return <b>UTF-8</b> representation of the string in the <b>bit array</b> format
      */
 
-    public static boolean[] toBitArray(String str){               // use of the 'toBitArray' function from the 'Bit.java' file
+    public static boolean[] toBitArray(String str){     // use of the 'toBitArray' function from the 'Bit.java' file
+        assert (str != null);
         byte[] bytes = toBytes(str);                             // conversion of the string into an array of bytes
         boolean[] bitArray = new boolean[bytes.length * 8];     // an array of 8 booleans 8 times larger than the number of bytes to contain the individual bits of each byte
 

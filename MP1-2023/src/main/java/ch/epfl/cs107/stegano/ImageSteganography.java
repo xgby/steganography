@@ -137,10 +137,10 @@ public final class ImageSteganography {
      * Assure that the given image is correct
      * @param image Image to assure
      */
-    public static void assertions(int[][]image){
-        assert (image != null);
+    public static void assertions(int[][] image){
+        assert (image != null); //assure that the image is not null
         assert (image[0] != null);
-        for (int i = 1; i < image.length; ++i){
+        for (int i = 1; i < image.length; ++i){ //make sure that all lists in the image are not null and have the same size
             assert (image[i] != null);
             assert (image[i-1].length == image[i].length);
         }
@@ -150,10 +150,10 @@ public final class ImageSteganography {
      * Assure that the given image is correct
      * @param image Image to assure
      */
-    public static void assertions(boolean[][]image){
-        assert (image != null);
+    public static void assertions(boolean[][] image){
+        assert (image != null); //assure that the image is not null
         assert (image[0] != null);
-        for (int i = 1; i < image.length; ++i){
+        for (int i = 1; i < image.length; ++i){ //make sure that all lists in the image are not null and have the same size
             assert (image[i] != null);
             assert (image[i-1].length == image[i].length);
         }

@@ -1,6 +1,7 @@
 package ch.epfl.cs107.utils;
 
 import ch.epfl.cs107.Helper;
+import ch.epfl.cs107.stegano.ImageSteganography;
 
 import static ch.epfl.cs107.utils.Text.*;
 import static ch.epfl.cs107.utils.Image.*;
@@ -157,7 +158,7 @@ public final class Image {
      * @return the gray scale version of the image
      */
     public static int[][] toGray(int[][] image){
-        assert (image != null);
+        ImageSteganography.assertions(image);
         for (int i = 0; i < image.length;++i){
             for (int j = 0; j < image[i].length;++j){
                 image[i][j] = Image.gray(image[i][j]);
@@ -174,11 +175,7 @@ public final class Image {
      * @return binary representation of the image
      */
     public static boolean[][] toBinary(int[][] image, int threshold){
-        assert (image != null);
-        for (int i = 1; i < image.length;++i){
-            assert (image[i-1].length == image[i].length);
-            
-        }
+        ImageSteganography.assertions(image);
         boolean[][] imageBinary = new boolean[image.length][image[0].length];
         for (int i = 0; i < image.length;++i){
             for (int j = 0; j < image[i].length;++j){
@@ -195,6 +192,7 @@ public final class Image {
      * @return <b>gray ARGB</b> representation
      */
     public static int[][] fromGray(int[][] image){
+        ImageSteganography.assertions(image);
         for (int i = 0; i < image.length; ++i){
             for (int j = 0; j < image[0].length; ++j){
                 int gray = image[i][j];
@@ -212,6 +210,7 @@ public final class Image {
      * @return <b>black and white ARGB</b> representation
      */
     public static int[][] fromBinary(boolean[][] image){
+        ImageSteganography.assertions(image);
         int[][] imageGray = new int[image.length][image[0].length];
         for (int i = 0; i < image.length; ++i){
             for (int j = 0; j < image[0].length; ++j){

@@ -111,7 +111,13 @@ public final class ImageSteganography {
         int loadLen = load.length;
         int cover0Len = cover[0].length;
         int load0Len = load[0].length;
-        assert (loadLen<=coverLen);
+        assert (loadLen<=coverLen); //assure that the hidden image is not bigger than the cover
+        assert (load0Len<=cover0Len);
+        boolean coverLenZero = coverLen == 0;
+        boolean loadLenZero = loadLen == 0;
+        assert (!coverLenZero & loadLenZero); // Fail if the image is empty and the cover is not
+        assert (coverLenZero && loadLenZero); // Fail if both the cover and image are empty
+        assert (coverLenZero && !loadLenZero); // Fail if the cover is empty and the image is not
         int[][] image = new int[coverLen][cover0Len];
         for (int i = 0; i < loadLen; ++i){ //full the load in the cover
             for (int j = 0; j < load0Len; ++j){

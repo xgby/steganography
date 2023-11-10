@@ -232,10 +232,10 @@ public final class Image {
      * @param image Image to assure
      */
     public static void assertions(int[][] image){
-        assert image != null; // Vérifie que l'image n'est pas nulle
+        assert image != null; // Check that the image is not null
         if (image.length > 0) {
             assert image[0] != null;
-            for (int i = 1; i < image.length; ++i) {
+            for (int i = 1; i < image.length; ++i) { //Check that the image has a rectangular shape
                 assert image[i] != null;
                 assert image[i-1].length == image[i].length;
             }
@@ -247,10 +247,10 @@ public final class Image {
      * @param image Image to assure
      */
     public static void assertions(boolean[][] image){
-        assert image != null; // Vérifie que l'image n'est pas nulle
+        assert image != null; // Check that the image is not null
         if (image.length > 0) {
             assert image[0] != null;
-            for (int i = 1; i < image.length; ++i) {
+            for (int i = 1; i < image.length; ++i) { //Check that the image has a rectangular shape
                 assert image[i] != null;
                 assert image[i-1].length == image[i].length;
             }

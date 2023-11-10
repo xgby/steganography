@@ -42,8 +42,8 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){//DONT PASSED THE TEST REAL IMAGE
-        ImageSteganography.assertions(cover);
-        ImageSteganography.assertions(argbImage);
+        Image.assertions(cover);
+        Image.assertions(argbImage);
         int[][] image = new int[argbImage.length][argbImage[0].length];
         image = ImageSteganography.embedGray(cover, argbImage, threshold);
         return image;
@@ -57,8 +57,8 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedGray(int[][] cover, int[][] grayImage, int threshold){
-        ImageSteganography.assertions(cover);
-        ImageSteganography.assertions(grayImage);
+        Image.assertions(cover);
+        Image.assertions(grayImage);
         assert cover != null : "Cover image is null";
         assert grayImage != null : "Gray image is null";
         assert cover.length > 0 && cover[0].length > 0 : "Cover image is empty";
@@ -105,8 +105,8 @@ public final class ImageSteganography {
      * @return ARGB image with the image embedded on the cover
      */
     public static int[][] embedBW(int[][] cover, boolean[][] load){
-        ImageSteganography.assertions(cover);
-        ImageSteganography.assertions(load);
+        Image.assertions(cover);
+        Image.assertions(load);
         int coverLen = cover.length;
         int loadLen = load.length;
         int cover0Len = cover[0].length;
@@ -133,7 +133,7 @@ public final class ImageSteganography {
      * @return binary representation of the hidden image
      */
     public static boolean[][] revealBW(int[][] image) {  //DONTWORK!!!!!!!!!!!!!!!!!!!!!
-        ImageSteganography.assertions(image);
+        Image.assertions(image);
         assert image != null : "Image is null";
         assert image.length > 0 && image[0].length > 0 : "Image is empty";
         int imageLen = image.length;
@@ -249,46 +249,5 @@ public final class ImageSteganography {
         // Return the decrypted message
         return decryptedMessage;
     }
-
-
-
-
-
-// ============================================================================================
-// =================================== ASSERTION METHODS ======================================
-// ============================================================================================
-
-    /**
-     * Assure that the given image is correct
-     * @param image Image to assure
-     */
-    public static void assertions(int[][] image){
-        assert image != null; // Vérifie que l'image n'est pas nulle
-
-        if (image.length > 0) {
-            assert image[0] != null;
-            for (int i = 1; i < image.length; ++i) {
-                assert image[i] != null;
-                assert image[i-1].length == image[i].length;
-            }
-        }
-    }
-
-    /**
-     * Assure that the given image is correct
-     * @param image Image to assure
-     */
-    public static void assertions(boolean[][] image){
-        assert image != null; // Vérifie que l'image n'est pas nulle
-
-        if (image.length > 0) {
-            assert image[0] != null;
-            for (int i = 1; i < image.length; ++i) {
-                assert image[i] != null;
-                assert image[i-1].length == image[i].length;
-            }
-        }
-    }
-
 }
 

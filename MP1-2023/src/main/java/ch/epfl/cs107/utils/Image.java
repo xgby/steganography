@@ -158,7 +158,7 @@ public final class Image {
      * @return the gray scale version of the image
      */
     public static int[][] toGray(int[][] image){
-        ImageSteganography.assertions(image);
+        Image.assertions(image);
         int[][] grayImage = new int[image.length][image.length > 0 ? image[0].length : 0];        // Creation of a new image array for the grayscale version
         for (int i = 0; i < image.length;++i){                              // Iteration over each pixel in the input image
             for (int j = 0; j < image[i].length;++j){
@@ -176,7 +176,7 @@ public final class Image {
      * @return binary representation of the image
      */
     public static boolean[][] toBinary(int[][] image, int threshold){
-        ImageSteganography.assertions(image);
+        Image.assertions(image);
         boolean[][] imageBinary = new boolean[image.length][image.length > 0 ? image[0].length : 0];
         for (int i = 0; i < image.length;++i){
             for (int j = 0; j < image[i].length;++j){
@@ -193,7 +193,7 @@ public final class Image {
      * @return <b>gray ARGB</b> representation
      */
     public static int[][] fromGray(int[][] image){
-        ImageSteganography.assertions(image);
+        Image.assertions(image);
         int[][] argbImage = new int[image.length][image.length > 0 ? image[0].length : 0];     // Creation of a new ARGB image array
         for (int i = 0; i < image.length; ++i){                         // Iteration over each pixel in the grayscale image
             for (int j = 0; j < image[i].length; ++j){
@@ -212,7 +212,7 @@ public final class Image {
      * @return <b>black and white ARGB</b> representation
      */
     public static int[][] fromBinary(boolean[][] image){
-        ImageSteganography.assertions(image);
+        Image.assertions(image);
         int[][] grayImage = new int[image.length][image.length > 0 ? image[0].length : 0];             // Creation of a new grayscale image array
         for (int i = 0; i < image.length; ++i){                                 // Iteration over each pixel in the binary image with the same dimensions as the binary image
             for (int j = 0; j < image[i].length; ++j){
@@ -223,4 +223,37 @@ public final class Image {
         return grayImage;
     }
 
+// ============================================================================================
+// =================================== ASSERTION METHODS ======================================
+// ============================================================================================
+
+    /**
+     * Assure that the given image is correct
+     * @param image Image to assure
+     */
+    public static void assertions(int[][] image){
+        assert image != null; // Vérifie que l'image n'est pas nulle
+        if (image.length > 0) {
+            assert image[0] != null;
+            for (int i = 1; i < image.length; ++i) {
+                assert image[i] != null;
+                assert image[i-1].length == image[i].length;
+            }
+        }
+    }
+
+    /**
+     * Assure that the given image is correct
+     * @param image Image to assure
+     */
+    public static void assertions(boolean[][] image){
+        assert image != null; // Vérifie que l'image n'est pas nulle
+        if (image.length > 0) {
+            assert image[0] != null;
+            for (int i = 1; i < image.length; ++i) {
+                assert image[i] != null;
+                assert image[i-1].length == image[i].length;
+            }
+        }
+    }
 }

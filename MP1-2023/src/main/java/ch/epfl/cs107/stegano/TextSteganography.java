@@ -37,6 +37,8 @@ public class TextSteganography {
      */
     public static int[][] embedBitArray(int[][] cover, boolean[] message) {
         Image.assertions(cover);
+        assert cover == null || message != null;        // Assertion to check that 'message' is not null if 'cover' is not null
+
         int coverLen = cover.length;
         int cover0Len = cover[0].length;
         int[][] imageCover = new int[coverLen][cover0Len];
@@ -60,6 +62,11 @@ public class TextSteganography {
      */
     public static boolean[] revealBitArray(int[][] image) {
         Image.assertions(image);
+
+        if (image.length == 0 || image[0].length == 0) {            // Handling an empty image
+            return new boolean[0];                                  // Returns an empty array for an empty image
+        }
+
         boolean[][] bitsCoupe = ImageSteganography.revealBW(image);
         int bitsCoupeLen = bitsCoupe.length;
         int nombreBit = bitsCoupeLen * bitsCoupe[0].length;
@@ -88,7 +95,9 @@ public class TextSteganography {
      */
     public static int[][] embedText(int[][] cover, byte[] message) {
         Image.assertions(cover);
-        boolean[] messageBinary = new boolean[8*message.length];
+
+        assert cover == null || message != null;         // Assertion to check that 'message' is not null if 'cover' is not null
+        boolean[] messageBinary = new boolean[8*message.length];        // Convert the message into a binary representation
         for (int i = 0; i < message.length; ++i){
             for (int j = 0; j < 8; ++j){
                 messageBinary[i*8+j] = Bit.toBitArray(message[i])[j];

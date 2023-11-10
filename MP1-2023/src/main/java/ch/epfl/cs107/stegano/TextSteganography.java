@@ -2,6 +2,7 @@ package ch.epfl.cs107.stegano;
 
 import ch.epfl.cs107.Helper;
 import ch.epfl.cs107.utils.Bit;
+import ch.epfl.cs107.utils.Image;
 
 import static ch.epfl.cs107.utils.Text.*;
 import static ch.epfl.cs107.utils.Image.*;
@@ -35,7 +36,7 @@ public class TextSteganography {
      * @return ARGB image with the message embedded
      */
     public static int[][] embedBitArray(int[][] cover, boolean[] message) {
-        ImageSteganography.assertions(cover);
+        Image.assertions(cover);
         int coverLen = cover.length;
         int cover0Len = cover[0].length;
         int[][] imageCover = new int[coverLen][cover0Len];
@@ -58,7 +59,7 @@ public class TextSteganography {
      * @return extracted message
      */
     public static boolean[] revealBitArray(int[][] image) {
-        ImageSteganography.assertions(image);
+        Image.assertions(image);
         boolean[][] bitsCoupe = ImageSteganography.revealBW(image);
         int bitsCoupeLen = bitsCoupe.length;
         int nombreBit = bitsCoupeLen * bitsCoupe[0].length;
@@ -86,7 +87,7 @@ public class TextSteganography {
      * @return ARGB image with the message embedded
      */
     public static int[][] embedText(int[][] cover, byte[] message) {
-        ImageSteganography.assertions(cover);
+        Image.assertions(cover);
         boolean[] messageBinary = new boolean[8*message.length];
         for (int i = 0; i < message.length; ++i){
             for (int j = 0; j < 8; ++j){
@@ -102,7 +103,7 @@ public class TextSteganography {
      * @return extracted message
      */
     public static byte[] revealText(int[][] image) {
-        ImageSteganography.assertions(image);
+        Image.assertions(image);
         boolean[] messageBinary = revealBitArray(image);
         int bitLen = messageBinary.length/8;
         byte[] message = new byte[bitLen];

@@ -59,6 +59,11 @@ public final class ImageSteganography {
     public static int[][] embedGray(int[][] cover, int[][] grayImage, int threshold){
         ImageSteganography.assertions(cover);
         ImageSteganography.assertions(grayImage);
+        assert cover != null : "Cover image is null";
+        assert grayImage != null : "Gray image is null";
+        assert cover.length > 0 && cover[0].length > 0 : "Cover image is empty";
+        assert grayImage.length > 0 && grayImage[0].length > 0 : "Gray image is empty";
+
         int grayImageLen = grayImage.length;
         int grayImage0Len = grayImage[0].length;
         int[][] greyImage = new int[grayImageLen][grayImage0Len];
@@ -71,6 +76,8 @@ public final class ImageSteganography {
         imageBinary = Image.toBinary(greyImage, threshold);
         int[][] image = new int[grayImageLen][grayImage0Len];
         image = ImageSteganography.embedBW(cover, imageBinary);
+
+
         return image;
     }
 
@@ -125,8 +132,10 @@ public final class ImageSteganography {
      * @param image Image to reveal from
      * @return binary representation of the hidden image
      */
-    public static boolean[][] revealBW(int[][] image) { //DONTWORK!!!!!!!!!!!!!!!!!!!!!
+    public static boolean[][] revealBW(int[][] image) {  //DONTWORK!!!!!!!!!!!!!!!!!!!!!
         ImageSteganography.assertions(image);
+        assert image != null : "Image is null";
+        assert image.length > 0 && image[0].length > 0 : "Image is empty";
         int imageLen = image.length;
         int image0Len = image[0].length;
         boolean[][] newImage = new boolean[imageLen][image0Len];
@@ -254,11 +263,14 @@ public final class ImageSteganography {
      * @param image Image to assure
      */
     public static void assertions(int[][] image){
-        assert (image != null); //assure that the image is not null
-        assert (image[0] != null);
-        for (int i = 1; i < image.length; ++i){ //make sure that all lists in the image are not null and have the same size
-            assert (image[i] != null);
-            assert (image[i-1].length == image[i].length);
+        assert image != null; // Vérifie que l'image n'est pas nulle
+
+        if (image.length > 0) {
+            assert image[0] != null;
+            for (int i = 1; i < image.length; ++i) {
+                assert image[i] != null;
+                assert image[i-1].length == image[i].length;
+            }
         }
     }
 
@@ -267,12 +279,16 @@ public final class ImageSteganography {
      * @param image Image to assure
      */
     public static void assertions(boolean[][] image){
-        assert (image != null); //assure that the image is not null
-        assert (image[0] != null);
-        for (int i = 1; i < image.length; ++i){ //make sure that all lists in the image are not null and have the same size
-            assert (image[i] != null);
-            assert (image[i-1].length == image[i].length);
+        assert image != null; // Vérifie que l'image n'est pas nulle
+
+        if (image.length > 0) {
+            assert image[0] != null;
+            for (int i = 1; i < image.length; ++i) {
+                assert image[i] != null;
+                assert image[i-1].length == image[i].length;
+            }
         }
     }
 
 }
+

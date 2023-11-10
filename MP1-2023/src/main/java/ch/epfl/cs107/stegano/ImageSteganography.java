@@ -12,6 +12,11 @@ import static ch.epfl.cs107.stegano.TextSteganography.*;
 import static ch.epfl.cs107.crypto.Encrypt.*;
 import static ch.epfl.cs107.crypto.Decrypt.*;
 import static ch.epfl.cs107.Main.*;
+import ch.epfl.cs107.crypto.Encrypt;
+import ch.epfl.cs107.crypto.Decrypt;
+import java.nio.charset.StandardCharsets;
+import static ch.epfl.cs107.utils.Text.toString;
+import ch.epfl.cs107.utils.Text;
 
 /**
  * <b>Task 3.1: </b>Utility class to perform Image Steganography
@@ -132,6 +137,117 @@ public final class ImageSteganography {
         }
         return newImage;
     }
+
+// ============================================================================================
+// =================================== TEXT STEGANOGRAPHY ======================================
+// ============================================================================================
+
+    /**
+     * Embed a text message into an image after encrypting it.
+     * @param cover Cover image
+     * @param message Message to embed
+     * @param encryptionMethodName Name of the encryption method
+     * @param key Encryption key
+     * @return Image with embedded text
+     */
+
+    public static int[][] embedText(int[][] cover, byte[] message, String encryptionMethodName, byte[] key) {
+        // Define a variable to hold the encrypted message
+        byte[] encryptedMessage;
+
+        // Determine the encryption method and encrypt the message accordingly
+        switch (encryptionMethodName) {
+            case "caesar":
+                // Use Caesar cipher for encryption
+                encryptedMessage = Encrypt.caesar(message, key[0]);
+                break;
+            case "vigenere":
+                // Use Vigenere cipher for encryption
+                encryptedMessage = Encrypt.vigenere(message, key);
+                break;
+            case "xor":
+                // Use XOR cipher for encryption
+                encryptedMessage = Encrypt.xor(message, key[0]);
+                break;
+            case "oneTimePad":
+                // Use One-Time Pad for encryption
+                encryptedMessage = Encrypt.oneTimePad(message, key);
+                break;
+            case "cbc":
+                // Use Cipher Block Chaining for encryption
+                encryptedMessage = Encrypt.cbc(message, key);
+                break;
+            default:
+                // Assert failure on invalid encryption method
+                assert false : "Invalid encryption method name";
+                return null;
+        }
+
+        // Convert the encrypted message to a bit array
+        boolean[] bitArray = toBitArray(new String(encryptedMessage, StandardCharsets.UTF_8));
+
+        // Embed the bit array into the cover image
+        return embedBitArray(cover, bitArray);
+    }
+
+
+
+    /**
+     * Reveal and decrypt a text message from an image.
+     * @param cover Cover image
+     * @param encryptionMethodName Name of the decryption method
+     * @param key Decryption key
+     * @return Decrypted text message
+     */
+
+    public static byte[] revealText(int[][] cover, String encryptionMethodName, byte[] key) {
+        // Extract the bit array from the cover image
+        boolean[] bitArray = revealBitArray(cover);
+
+        // Convert the bit array back into a String
+        String extractedText = Text.toString(bitArray);
+        // Define a variable to hold the decrypted message
+        byte[] decryptedMessage;
+
+        // Determine the decryption method and decrypt the message accordingly
+        switch (encryptionMethodName) {
+            case "caesar":
+                // Use Caesar cipher for decryption
+                decryptedMessage = Decrypt.caesar(extractedText.getBytes(StandardCharsets.UTF_8), key[0]);
+                break;
+            case "vigenere":
+                // Use Vigenere cipher for decryption
+                decryptedMessage = Decrypt.vigenere(extractedText.getBytes(StandardCharsets.UTF_8), key);
+                break;
+            case "xor":
+                // Use XOR cipher for decryption
+                decryptedMessage = Decrypt.xor(extractedText.getBytes(StandardCharsets.UTF_8), key[0]);
+                break;
+            case "oneTimePad":
+                // Use One-Time Pad for decryption
+                decryptedMessage = Decrypt.oneTimePad(extractedText.getBytes(StandardCharsets.UTF_8), key);
+                break;
+            case "cbc":
+                // Use Cipher Block Chaining for decryption
+                decryptedMessage = Decrypt.cbc(extractedText.getBytes(StandardCharsets.UTF_8), key);
+                break;
+            default:
+                // Assert failure on invalid decryption method
+                assert false : "Invalid decryption method name";
+                return null;
+        }
+
+        // Return the decrypted message
+        return decryptedMessage;
+    }
+
+
+
+
+
+// ============================================================================================
+// =================================== ASSERTION METHODS ======================================
+// ============================================================================================
 
     /**
      * Assure that the given image is correct

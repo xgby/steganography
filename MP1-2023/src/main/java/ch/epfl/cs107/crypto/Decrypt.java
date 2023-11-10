@@ -12,7 +12,6 @@ import static ch.epfl.cs107.crypto.Decrypt.*;
 import static ch.epfl.cs107.Main.*;
 import java.util.Arrays;
 
-//comentaire
 /**
  * <b>Task 2: </b>Utility class to decrypt a given cipher text.
  *
@@ -43,12 +42,13 @@ public final class Decrypt {
 
             // Conversion to int to avoid overflow issues
             int decodedByte = ((cipher[i] & 0xFF) - (key & 0xFF)) % 256;    // conversion to an unsigned integer value between 0 and 255
-                                                                            // The size of the alphabet in the case of bytes is 256 (from -128 to 127)
             if (decodedByte < 0) {          // If the result is negative, bring it back into the range [0, 255]
                 decodedByte += 256;
             }
 
-            decodedByte = decodedByte > 127 ? decodedByte - 256 : decodedByte;  // Readjustment to bring it back into the range [-128, 127]
+            if (decodedByte > 127){         // Readjustment to bring it back into the range [-128, 127]
+                decodedByte -= 256
+            }
 
             decoded[i] = (byte) decodedByte;    // Conversion to byte and storage in the 'decoded' array
         }

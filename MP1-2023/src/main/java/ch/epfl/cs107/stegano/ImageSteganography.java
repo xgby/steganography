@@ -132,7 +132,7 @@ public final class ImageSteganography {
      * @param image Image to reveal from
      * @return binary representation of the hidden image
      */
-    public static boolean[][] revealBW(int[][] image) {  //DONTWORK!!!!!!!!!!!!!!!!!!!!!
+    public static boolean[][] revealBW(int[][] image) {
         Image.assertions(image);
         assert image != null : "Image is null";
         assert image.length > 0 && image[0].length > 0 : "Image is empty";

@@ -44,8 +44,11 @@ public final class ImageSteganography {
     public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){//DONT PASSED THE TEST REAL IMAGE
         Image.assertions(cover);
         Image.assertions(argbImage);
+        assert cover.length > 0 && cover[0].length > 0;             // Assertions to ensure neither cover nor argbImage are empty
+        assert argbImage.length > 0 && argbImage[0].length > 0;
+
         int[][] image = new int[argbImage.length][argbImage[0].length];
-        image = ImageSteganography.embedGray(cover, argbImage, threshold);
+        image = ImageSteganography.embedGray(cover, argbImage, threshold);      // Proceed with embedding the gray image into the cover
         return image;
     }
 
@@ -59,17 +62,26 @@ public final class ImageSteganography {
     public static int[][] embedGray(int[][] cover, int[][] grayImage, int threshold){
         Image.assertions(cover);
         Image.assertions(grayImage);
-        assert cover != null : "Cover image is null";
-        assert grayImage != null : "Gray image is null";
-        assert cover.length > 0 && cover[0].length > 0 : "Cover image is empty";
-        assert grayImage.length > 0 && grayImage[0].length > 0 : "Gray image is empty";
+
+        // Assertions to ensure that both cover and grayImage are not null and not empty
+        assert cover != null;
+        assert grayImage != null;
+        assert cover.length > 0 && cover[0].length > 0;
+        assert grayImage.length > 0 && grayImage[0].length > 0;
 
         int grayImageLen = grayImage.length;
         int grayImage0Len = grayImage[0].length;
         int[][] greyImage = new int[grayImageLen][grayImage0Len];
         for (int i = 0; i < grayImageLen; ++i){
             for (int j = 0; j <grayImage0Len; ++j){
-                   greyImage[i][j] = Image.gray(grayImage[i][j]);
+                int pixel = grayImage[i][j];
+                int red = (pixel >> 16) & 0xff;
+                int green = (pixel >> 8) & 0xff;
+                int blue = pixel & 0xff;
+                // Verify if the pixel is in grayscale
+                assert red == green && green == blue;
+
+                greyImage[i][j] = Image.gray(pixel);
             }
         }
         boolean[][] imageBinary = new boolean[grayImageLen][grayImage0Len];

@@ -47,7 +47,7 @@ public final class Decrypt {
             }
 
             if (decodedByte > 127){         // Readjustment to bring it back into the range [-128, 127]
-                decodedByte -= 256
+                decodedByte -= 256;
             }
 
             decoded[i] = (byte) decodedByte;    // Conversion to byte and storage in the 'decoded' array

@@ -159,12 +159,13 @@ public final class Image {
      */
     public static int[][] toGray(int[][] image){
         ImageSteganography.assertions(image);
-        for (int i = 0; i < image.length;++i){
+        int[][] grayImage = new int[image.length][image[0].length];         // Creation of a new image array for the grayscale version
+        for (int i = 0; i < image.length;++i){                              // Iteration over each pixel in the input image
             for (int j = 0; j < image[i].length;++j){
-                image[i][j] = Image.gray(image[i][j]);
+                grayImage[i][j] = Image.gray(image[i][j]);                      // Convertion of each pixel to grayscale and store in the new image array
             }
         }
-        return image;
+        return grayImage;
     }
 
     /**
@@ -193,14 +194,15 @@ public final class Image {
      */
     public static int[][] fromGray(int[][] image){
         ImageSteganography.assertions(image);
-        for (int i = 0; i < image.length; ++i){
-            for (int j = 0; j < image[0].length; ++j){
-                int gray = image[i][j];
-                byte grey = (byte)gray;
-                image[i][j] = Image.argb((byte)0xFF, grey, grey, grey);
+        int[][] argbImage = new int[image.length][image[0].length];     // Creation of a new ARGB image array
+        for (int i = 0; i < image.length; ++i){                         // Iteration over each pixel in the grayscale image
+            for (int j = 0; j < image[i].length; ++j){
+                int gray = image[i][j];                                 // Get the gray value and convert it to byte
+                byte greyByte = (byte)gray;
+                argbImage[i][j] = Image.argb((byte)0xFF, greyByte, greyByte, greyByte);     // Use the gray value for all three RGB components and set alpha to maximum (opaque)
             }
         }
-        return image;
+        return argbImage;
     }
 
     /**
@@ -211,14 +213,14 @@ public final class Image {
      */
     public static int[][] fromBinary(boolean[][] image){
         ImageSteganography.assertions(image);
-        int[][] imageGray = new int[image.length][image[0].length];
-        for (int i = 0; i < image.length; ++i){
-            for (int j = 0; j < image[0].length; ++j){
-                byte value = (byte)(image[i][j]? 255: 0);
-                imageGray[i][j] = Image.argb((byte)0xFF, value, value, value);
+        int[][] grayImage = new int[image.length][image[0].length];             // Creation of a new grayscale image array
+        for (int i = 0; i < image.length; ++i){                                 // Iteration over each pixel in the binary image
+            for (int j = 0; j < image[i].length; ++j){
+                byte value = (byte)(image[i][j] ? 255 : 0);                     // Convert boolean to byte (255 for true/white, 0 for false/black)
+                grayImage[i][j] = Image.argb((byte)0xFF, value, value, value);      // Use the byte value for all three RGB components and set alpha to maximum (opaque)
             }
         }
-        return imageGray;
+        return grayImage;
     }
 
 }

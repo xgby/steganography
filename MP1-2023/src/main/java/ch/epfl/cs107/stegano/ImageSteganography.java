@@ -76,12 +76,12 @@ public final class ImageSteganography {
         for (int i = 0; i < grayImageLen; ++i){
             for (int j = 0; j < grayImage0Len; ++j){
                 int pixel = grayImage[i][j];
-                int red = red(pixel);
-                int green = green(pixel);
-                int blue = blue(pixel);
+                int red = Image.red(pixel);
+                int green = Image.green(pixel);
+                int blue = Image.blue(pixel);
                 assert red == green && green == blue;
 
-                greyImage[i][j] = gray(pixel);
+                greyImage[i][j] = Image.gray(pixel);
             }
         }
         boolean[][] imageBinary = new boolean[grayImageLen][grayImage0Len];
@@ -102,7 +102,7 @@ public final class ImageSteganography {
      * @param yEnding the ending in the vertical orientation
      */
     public static void fullingImage(int[][] cover, int[][]image, int xBeginning, int xEnding, int yBeginning, int yEnding){
-        for (int i = yBeginning; i < yEnding; ++i){ //full after the load
+        for (int i = yBeginning; i < yEnding; ++i){
             for (int j = xBeginning; j < xEnding; ++j){
                 image[i][j] = cover[i][j];
             }
@@ -151,8 +151,8 @@ public final class ImageSteganography {
      */
     public static boolean[][] revealBW(int[][] image) {
         Image.assertions(image);
-        assert image != null; //Image is null
-        assert image.length > 0 && image[0].length > 0; //Image is empty
+        assert image != null; //Asure that the image is not null
+        assert image.length > 0 && image[0].length > 0; //Assure that the image is empty
         int imageLen = image.length;
         int image0Len = image[0].length;
         boolean[][] newImage = new boolean[imageLen][image0Len];

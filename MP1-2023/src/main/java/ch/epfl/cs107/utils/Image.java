@@ -38,9 +38,9 @@ public final class Image {
      */
     public static int pixelReconstruction(int pixel, byte argb, int pos){
         boolean m = false;
-        for (int i = 0; i < 8; ++i){
-            m = Bit.getXthBit(argb, i);
-            pixel = Bit.embedInXthBit(pixel, m, pos+i);
+        for (int i = 0; i < 8; ++i){ //iterate on all the bit in argb
+            m = Bit.getXthBit(argb, i); //get the bit to the position i position
+            pixel = Bit.embedInXthBit(pixel, m, pos+i); //set the bit of the i position
         }
         return pixel;
     }
@@ -56,23 +56,23 @@ public final class Image {
      */
     public static int argb(byte alpha, byte red, byte green, byte blue){
         int pixel = 0b0;
-        pixel = Image.pixelReconstruction(pixel, alpha, 24);
-        pixel = Image.pixelReconstruction(pixel, red, 16);
-        pixel = Image.pixelReconstruction(pixel, green, 8);
-        pixel = Image.pixelReconstruction(pixel, blue, 0);
+        pixel = Image.pixelReconstruction(pixel, alpha, 24); //construct the alpha component of the pixel
+        pixel = Image.pixelReconstruction(pixel, red, 16); //construct the red component of the pixel
+        pixel = Image.pixelReconstruction(pixel, green, 8); //construct the green component of the pixel
+        pixel = Image.pixelReconstruction(pixel, blue, 0); //construct the blue component of the pixel
         return pixel;
     }
 
     /*
      * Extract the wanted part of the pixel
+     *
      * @param pixel packed value of the pixel
      * @param pos wanted position in the pixel
      * @return the byte code for the wanted part of the pixel
-     * 
      */
     public static byte getPixelShorted(int pixel, int pos){
         boolean[] argb = new boolean[8];
-        for (int i = 0; i < 8; ++i){
+        for (int i = 0; i < 8; ++i){ //get all the bit in the pixel
             argb[i] = Bit.getXthBit(pixel, 31-(pos+i));
         }
         byte shorted = Bit.toByte(argb);
@@ -86,7 +86,7 @@ public final class Image {
      * @return the alpha component of the pixel
      */
     public static byte alpha(int pixel){
-        return Image.getPixelShorted(pixel, 0);
+        return Image.getPixelShorted(pixel, 0); //the alpha component is at position 0 to 7 from the left
     }
 
     /**
@@ -96,7 +96,7 @@ public final class Image {
      * @return the red component of the pixel
      */
     public static byte red(int pixel){
-        return Image.getPixelShorted(pixel, 8);
+        return Image.getPixelShorted(pixel, 8); //the red component is at the position 8 to 15 from the left
     }
 
     /**
@@ -106,7 +106,7 @@ public final class Image {
      * @return the green component of the pixel
      */
     public static byte green(int pixel){
-        return Image.getPixelShorted(pixel, 16);
+        return Image.getPixelShorted(pixel, 16); //the green component is at position 16 to 23 from the left
     }
 
     /**
@@ -116,7 +116,7 @@ public final class Image {
      * @return the blue component of the pixel
      */
     public static byte blue(int pixel){
-        return Image.getPixelShorted(pixel, 24);
+        return Image.getPixelShorted(pixel, 24); //the blue component is at position 24 to 31 from the left
     }
 
     /**
@@ -159,10 +159,10 @@ public final class Image {
      */
     public static int[][] toGray(int[][] image){
         Image.assertions(image);
-        int[][] grayImage = new int[image.length][image.length > 0 ? image[0].length : 0];        // Creation of a new image array for the grayscale version
-        for (int i = 0; i < image.length;++i){                              // Iteration over each pixel in the input image
+        int[][] grayImage = new int[image.length][image.length > 0 ? image[0].length : 0]; // Creation of a new image array for the grayscale version
+        for (int i = 0; i < image.length;++i){  // Iteration over each pixel in the input image
             for (int j = 0; j < image[i].length;++j){
-                grayImage[i][j] = Image.gray(image[i][j]);                      // Convertion of each pixel to grayscale and store in the new image array
+                grayImage[i][j] = Image.gray(image[i][j]); // Conversion of each pixel to grayscale and store in the new image array
             }
         }
         return grayImage;

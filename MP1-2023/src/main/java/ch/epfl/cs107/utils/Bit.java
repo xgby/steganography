@@ -39,8 +39,8 @@ public final class Bit {
         assert (pos >= 0);//ensures that the pos is possible
         assert (pos <=31);
         if (m){
-            int filtre = 0b1;
-            filtre = filtre << pos;
+            int filtre = 0b1; //build a byte that has in binary only 0 but a 1 at the end
+            filtre = filtre << pos; //shifts 1 to position pos
             value = value | filtre;
         }else{
             int filtre = 0b1;
@@ -72,8 +72,8 @@ public final class Bit {
     public static boolean getXthBit(int value, int pos) {
         assert (pos >= 0);//ensures that the pos is possible
         assert (pos <= 31);
-        int filtre = 0b1;
-        filtre = filtre << pos;
+        int filtre = 0b1; //build a byte that has in binary only 0 but a 1 at the end
+        filtre = filtre << pos; //shifts 1 to position pos
         int reste = value & filtre;
         return reste != 0b0;
     }

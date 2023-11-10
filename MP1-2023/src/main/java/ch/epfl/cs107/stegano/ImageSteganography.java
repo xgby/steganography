@@ -41,13 +41,13 @@ public final class ImageSteganography {
      * @param threshold threshold to use for binary conversion
      * @return ARGB image with the image embedded on the cover
      */
-    public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){//DONT PASSED THE TEST REAL IMAGE
+    public static int[][] embedARGB(int[][] cover, int[][] argbImage, int threshold){
         Image.assertions(cover);
         Image.assertions(argbImage);
         // Check that neither the cover nor the ARGB image are empty
-        assert cover != null && argbImage != null : "One of the images is null";
-        assert cover.length > 0 && cover[0].length > 0 : "Cover image is empty";
-        assert argbImage.length > 0 && argbImage[0].length > 0 : "ARGB image is empty";
+        assert cover != null && argbImage != null;
+        assert cover.length > 0 && cover[0].length > 0;
+        assert argbImage.length > 0 && argbImage[0].length > 0;
 
         // Proceed with embedding the grayscale image into the cover
         int[][] image = ImageSteganography.embedGray(cover, argbImage, threshold);
@@ -65,24 +65,22 @@ public final class ImageSteganography {
         Image.assertions(cover);
         Image.assertions(grayImage);
 
-        assert cover != null : "Cover image is null";
+        assert cover != null; //Cover image is null
         assert grayImage != null : "Gray image is null";
-        assert cover.length > 0 && cover[0].length > 0 : "Cover image is empty";
-        assert grayImage.length > 0 && grayImage[0].length > 0 : "Gray image is empty";
+        assert cover.length > 0 && cover[0].length > 0; //Cover image is empty
+        assert grayImage.length > 0 && grayImage[0].length > 0; //Gray image is empty
 
         int grayImageLen = grayImage.length;
         int grayImage0Len = grayImage[0].length;
         int[][] greyImage = new int[grayImageLen][grayImage0Len];
 
         for (int i = 0; i < grayImageLen; ++i){
-            for (int j = 0; j <grayImage0Len; ++j){
+            for (int j = 0; j < grayImage0Len; ++j){
                 int pixel = grayImage[i][j];
-                int red = (pixel >> 16) & 0xff;
-                int green = (pixel >> 8) & 0xff;
-                int blue = pixel & 0xff;
-
-                // Vérifier si le pixel est en niveaux de gris
-                assert red == green && green == blue : "Pixel is not grayscale";
+                int red = red(pixel);
+                int green = green(pixel);
+                int blue = blue(pixel);
+                assert red == green && green == blue;
 
                 greyImage[i][j] = Image.gray(pixel);
             }
@@ -91,7 +89,6 @@ public final class ImageSteganography {
         imageBinary = Image.toBinary(greyImage, threshold);
         int[][] image = new int[grayImageLen][grayImage0Len];
         image = ImageSteganography.embedBW(cover, imageBinary);
-
 
         return image;
     }
@@ -123,9 +120,9 @@ public final class ImageSteganography {
         Image.assertions(cover);
         Image.assertions(load);
 
-        assert cover != null && cover.length > 0 && cover[0].length > 0 : "Cover image is empty";
-        assert load != null && load.length > 0 && load[0].length > 0 : "Load image is empty";
-        assert cover.length >= load.length && cover[0].length >= load[0].length : "Cover and load shapes are not compatible";
+        assert cover != null && cover.length > 0 && cover[0].length > 0; //Cover image is empty
+        assert load != null && load.length > 0 && load[0].length > 0; //Load image is empty
+        assert cover.length >= load.length && cover[0].length >= load[0].length; //Cover and load shapes are not compatible
 
         int coverLen = cover.length;
         int loadLen = load.length;
@@ -155,8 +152,8 @@ public final class ImageSteganography {
      */
     public static boolean[][] revealBW(int[][] image) {
         Image.assertions(image);
-        assert image != null : "Image is null";
-        assert image.length > 0 && image[0].length > 0 : "Image is empty";
+        assert image != null; //Image is null
+        assert image.length > 0 && image[0].length > 0; //Image is empty
         int imageLen = image.length;
         int image0Len = image[0].length;
         boolean[][] newImage = new boolean[imageLen][image0Len];
@@ -209,7 +206,7 @@ public final class ImageSteganography {
                 break;
             default:
                 // Assert failure on invalid encryption method
-                assert false : "Invalid encryption method name";
+                assert false;
                 return null;
         }
 
@@ -263,7 +260,7 @@ public final class ImageSteganography {
                 break;
             default:
                 // Assert failure on invalid decryption method
-                assert false : "Invalid decryption method name";
+                assert false;
                 return null;
         }
 

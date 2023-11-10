@@ -64,9 +64,8 @@ public final class ImageSteganography {
     public static int[][] embedGray(int[][] cover, int[][] grayImage, int threshold){
         Image.assertions(cover);
         Image.assertions(grayImage);
-
         assert cover != null; //Cover image is null
-        assert grayImage != null : "Gray image is null";
+        assert grayImage != null; //Gray image is null
         assert cover.length > 0 && cover[0].length > 0; //Cover image is empty
         assert grayImage.length > 0 && grayImage[0].length > 0; //Gray image is empty
 
@@ -82,7 +81,7 @@ public final class ImageSteganography {
                 int blue = blue(pixel);
                 assert red == green && green == blue;
 
-                greyImage[i][j] = Image.gray(pixel);
+                greyImage[i][j] = gray(pixel);
             }
         }
         boolean[][] imageBinary = new boolean[grayImageLen][grayImage0Len];

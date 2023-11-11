@@ -3,6 +3,7 @@ package ch.epfl.cs107.stegano;
 import ch.epfl.cs107.Helper;
 import ch.epfl.cs107.utils.Bit;
 import ch.epfl.cs107.utils.Image;
+import ch.epfl.cs107.utils.Text;
 
 import static ch.epfl.cs107.utils.Text.*;
 import static ch.epfl.cs107.utils.Image.*;
@@ -114,16 +115,9 @@ public class TextSteganography {
     public static byte[] revealText(int[][] image) {
         Image.assertions(image);
         boolean[] messageBinary = revealBitArray(image);
-        int bitLen = messageBinary.length/8;
-        byte[] message = new byte[bitLen];
-        for (int i = 0; i < bitLen; ++i){
-            boolean[] messageBinaryUtile = new boolean[8];
-            for (int j = 0; j < 8; ++j){ //retrieves bits 8 by 8
-                messageBinaryUtile[j] = messageBinary[8*i+j];
-            }
-            message[i] = Bit.toByte(messageBinaryUtile);
-        }
-        return message;
+        String messageString = Text.toString(messageBinary);
+        byte[] messageByte = Text.toBytes(messageString);
+        return messageByte;
     }
 
 }
